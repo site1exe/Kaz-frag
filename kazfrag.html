@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAZ FRAGRANCES | THE VAULT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Archivo+Black&family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#000000;
+--surface:#090909;
+--surface2:#101010;
+--border:#1b1b1b;
+--accent:#00f2ff;
+--accent-soft:rgba(0,242,255,0.12);
+--text:#ffffff;
+--muted:#8f8f8f;
+--cardGlow:0 20px 40px rgba(0,242,255,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+html{
+overflow-x:hidden;
+}
+
+body{
+background:
+radial-gradient(circle at top, rgba(0,242,255,0.08), transparent 35%),
+radial-gradient(circle at bottom right, rgba(0,242,255,0.05), transparent 25%),
+#000;
+color:var(--text);
+font-family:'Inter',sans-serif;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:
+radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
+background-size:60px 60px;
+pointer-events:none;
+opacity:0.2;
+z-index:-1;
+}
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:var(--accent);
+border-radius:999px;
+}
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:78px;
+padding:0 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:rgba(0,0,0,0.72);
+backdrop-filter:blur(14px);
+border-bottom:1px solid var(--border);
+z-index:1000;
+}
+
+.logo{
+font-family:'Syncopate',sans-serif;
+font-size:1.1rem;
+text-decoration:none;
+color:white;
+letter-spacing:1px;
+}
+
+.logo span{
+color:var(--accent);
+}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:16px;
+}
+
+.nav-mini{
+font-size:0.75rem;
+letter-spacing:2px;
+color:#666;
+text-transform:uppercase;
+}
+
+.ig-link{
+background:var(--accent);
+color:black;
+text-decoration:none;
+padding:11px 18px;
+font-weight:900;
+font-size:0.72rem;
+letter-spacing:1px;
+border-radius:4px;
+transition:0.3s;
+}
+
+.ig-link:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 30px rgba(0,242,255,0.25);
+}
+
+.hero{
+min-height:88vh;
+padding:150px 8% 80px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:60px;
+position:relative;
+}
+
+.hero-left{
+max-width:720px;
+}
+
+.hero-tag{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:10px 16px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.06);
+border-radius:999px;
+font-size:0.72rem;
+letter-spacing:2px;
+text-transform:uppercase;
+margin-bottom:30px;
+color:#bdbdbd;
+}
+
+.hero-dot{
+width:8px;
+height:8px;
+border-radius:50%;
+background:var(--accent);
+box-shadow:0 0 20px var(--accent);
+}
+
+.hero h1{
+font-family:'Archivo Black',sans-serif;
+font-size:clamp(3rem,8vw,7rem);
+line-height:0.95;
+margin-bottom:25px;
+text-transform:uppercase;
+}
+
+.hero h1 span{
+color:var(--accent);
+text-shadow:0 0 30px rgba(0,242,255,0.4);
+}
+
+.hero p{
+max-width:650px;
+font-size:1.02rem;
+line-height:1.9;
+color:#a2a2a2;
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:18px;
+}
+
+.hero-btn{
+padding:16px 28px;
+text-decoration:none;
+font-weight:900;
+font-size:0.82rem;
+letter-spacing:1px;
+text-transform:uppercase;
+transition:0.3s;
+}
+
+.hero-btn.primary{
+background:var(--accent);
+color:black;
+border-radius:4px;
+}
+
+.hero-btn.primary:hover{
+transform:translateY(-4px);
+box-shadow:0 18px 40px rgba(0,242,255,0.25);
+}
+
+.hero-btn.secondary{
+border:1px solid rgba(255,255,255,0.08);
+color:white;
+border-radius:4px;
+background:rgba(255,255,255,0.02);
+}
+
+.hero-btn.secondary:hover{
+border-color:var(--accent);
+background:rgba(0,242,255,0.06);
+}
+
+.hero-card{
+width:360px;
+background:linear-gradient(180deg,#0d0d0d,#060606);
+border:1px solid rgba(255,255,255,0.08);
+padding:30px;
+border-radius:24px;
+position:relative;
+overflow:hidden;
+box-shadow:0 20px 80px rgba(0,0,0,0.6);
+}
+
+.hero-card::before{
+content:"";
+position:absolute;
+inset:-1px;
+background:linear-gradient(135deg,transparent,rgba(0,242,255,0.2),transparent);
+opactity:1;
+pointer-events:none;
+}
+
+.hero-card-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.hero-card-top span{
+font-size:0.7rem;
+letter-spacing:2px;
+color:#8f8f8f;
+text-transform:uppercase;
+}
+
+.hero-card h3{
+font-family:'Archivo Black';
+font-size:2rem;
+margin-bottom:14px;
+line-height:1;
+}
+
+.hero-card p{
+font-size:0.92rem;
+line-height:1.8;
+color:#989898;
+margin-bottom:20px;
+}
+
+.stat-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+margin-top:20px;
+}
+
+.stat-box{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.06);
+padding:18px;
+border-radius:16px;
+}
+
+.stat-box h4{
+font-size:1.3rem;
+margin-bottom:5px;
+}
+
+.stat-box p{
+margin:0;
+font-size:0.72rem;
+letter-spacing:1px;
+text-transform:uppercase;
+}
+
+.main-wrapper{
+display:flex;
+position:relative;
+}
+
+.sidebar{
+width:340px;
+min-width:340px;
+background:#050505;
+padding:50px 35px;
+position:sticky;
+top:78px;
+height:calc(100vh - 78px);
+border-right:1px solid var(--border);
+}
+
+.sidebar-title{
+font-family:'Archivo Black';
+font-size:2.5rem;
+line-height:0.9;
+margin-bottom:25px;
+text-transform:uppercase;
+}
+
+.sidebar-title span{
+color:var(--accent);
+}
+
+.sidebar p{
+color:#888;
+font-size:0.92rem;
+line-height:1.9;
+margin-bottom:20px;
+}
+
+.side-box{
+margin-top:35px;
+padding:22px;
+background:linear-gradient(180deg,#0d0d0d,#080808);
+border:1px solid rgba(255,255,255,0.06);
+border-radius:18px;
+}
+
+.side-box h5{
+font-size:0.75rem;
+letter-spacing:2px;
+color:var(--accent);
+margin-bottom:14px;
+text-transform:uppercase;
+}
+
+.side-box ul{
+list-style:none;
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.side-box li{
+font-size:0.88rem;
+color:#cfcfcf;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.side-box li::before{
+content:"";
+width:7px;
+height:7px;
+border-radius:50%;
+background:var(--accent);
+box-shadow:0 0 10px var(--accent);
+}
+
+.sidebar-ig{
+display:inline-block;
+margin-top:35px;
+color:white;
+text-decoration:none;
+font-weight:900;
+padding-bottom:6px;
+border-bottom:2px solid var(--accent);
+}
+
+.content{
+flex:1;
+padding:40px;
+}
+
+.section-header{
+display:flex;
+justify-content:space-between;
+align-items:flex-end;
+gap:20px;
+margin:60px 0 30px;
+}
+
+.section-label{
+font-family:'Archivo Black';
+font-size:clamp(2rem,5vw,4.5rem);
+line-height:0.9;
+color:#151515;
+text-transform:uppercase;
+letter-spacing:2px;
+}
+
+.section-sub{
+font-size:0.85rem;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#6f6f6f;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+gap:24px;
+}
+
+.card{
+background:linear-gradient(180deg,#0d0d0d,#080808);
+border:1px solid rgba(255,255,255,0.05);
+padding:22px;
+border-radius:24px;
+position:relative;
+overflow:hidden;
+transition:0.35s;
+cursor:pointer;
+min-height:410px;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.card::before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);
+pointer-events:none;
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:rgba(0,242,255,0.35);
+box-shadow:0 20px 50px rgba(0,242,255,0.12);
+}
+
+.card-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}
+
+.card-badge{
+font-size:0.62rem;
+font-weight:900;
+letter-spacing:2px;
+text-transform:uppercase;
+background:rgba(0,242,255,0.1);
+color:var(--accent);
+padding:8px 10px;
+border-radius:999px;
+}
+
+.card-line{
+width:40px;
+height:2px;
+background:rgba(255,255,255,0.1);
+}
+
+.img-wrap{
+height:240px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:10px 0 20px;
+position:relative;
+}
+
+.img-wrap::before{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+border-radius:50%;
+background:rgba(0,242,255,0.08);
+filter:blur(40px);
+}
+
+.card img{
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+position:relative;
+z-index:2;
+filter:drop-shadow(0 12px 25px rgba(0,242,255,0.12));
+transition:0.35s;
+}
+
+.card:hover img{
+transform:scale(1.05);
+}
+
+.frag-name{
+font-family:'Archivo Black';
+font-size:1rem;
+line-height:1.25;
+margin-bottom:10px;
+text-transform:uppercase;
+}
+
+.frag-desc{
+font-size:0.85rem;
+line-height:1.7;
+color:#8c8c8c;
+margin-bottom:18px;
+}
+
+.note-row{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-bottom:20px;
+}
+
+.note-pill{
+padding:7px 10px;
+font-size:0.62rem;
+letter-spacing:1px;
+text-transform:uppercase;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.05);
+border-radius:999px;
+color:#c9c9c9;
+}
+
+.card-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:auto;
+}
+
+.card-price{
+font-weight:900;
+font-size:1.2rem;
+}
+
+.card-price span{
+font-size:0.72rem;
+color:#8f8f8f;
+font-weight:700;
+}
+
+.click-more{
+font-size:0.62rem;
+font-weight:900;
+letter-spacing:2px;
+text-transform:uppercase;
+color:var(--accent);
+}
+
+#panel{
+position:fixed;
+right:-100%;
+top:0;
+width:480px;
+height:100vh;
+background:#080808;
+border-left:1px solid rgba(0,242,255,0.25);
+transition:0.5s cubic-bezier(0.77,0,0.175,1);
+z-index:3000;
+padding:30px;
+overflow-y:auto;
+box-shadow:-40px 0 100px rgba(0,0,0,0.8);
+}
+
+#panel.active{
+right:0;
+}
+
+.close{
+display:inline-flex;
+align-items:center;
+gap:10px;
+font-size:0.78rem;
+letter-spacing:2px;
+text-transform:uppercase;
+font-weight:900;
+color:var(--accent);
+cursor:pointer;
+margin-bottom:30px;
+}
+
+.panel-img-wrap{
+height:320px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-bottom:30px;
+background:linear-gradient(180deg,#0e0e0e,#090909);
+border-radius:24px;
+border:1px solid rgba(255,255,255,0.05);
+position:relative;
+overflow:hidden;
+}
+
+.panel-img-wrap::before{
+content:"";
+position:absolute;
+width:220px;
+height:220px;
+border-radius:50%;
+background:rgba(0,242,255,0.08);
+filter:blur(40px);
+}
+
+.panel-img{
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+position:relative;
+z-index:2;
+}
+
+.panel-title{
+font-family:'Archivo Black';
+font-size:2rem;
+line-height:1;
+margin-bottom:16px;
+text-transform:uppercase;
+}
+
+.panel-desc{
+font-size:0.92rem;
+line-height:1.9;
+color:#969696;
+margin-bottom:24px;
+}
+
+.panel-section{
+margin-bottom:24px;
+padding:20px;
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.05);
+border-radius:18px;
+}
+
+.panel-section h4{
+font-size:0.72rem;
+letter-spacing:2px;
+text-transform:uppercase;
+color:var(--accent);
+margin-bottom:14px;
+}
+
+.panel-section p{
+font-size:0.9rem;
+line-height:1.8;
+color:#e0e0e0;
+}
+
+.panel-note-grid{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.panel-pill{
+padding:10px 14px;
+background:rgba(255,255,255,0.04);
+border-radius:999px;
+font-size:0.72rem;
+letter-spacing:1px;
+text-transform:uppercase;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.buy-btn{
+display:flex;
+align-items:center;
+justify-content:center;
+width:100%;
+padding:20px;
+text-decoration:none;
+background:var(--accent);
+color:black;
+font-weight:900;
+font-size:0.82rem;
+letter-spacing:2px;
+text-transform:uppercase;
+border-radius:12px;
+margin-top:30px;
+transition:0.3s;
+}
+
+.buy-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 20px 40px rgba(0,242,255,0.22);
+}
+
+.footer{
+padding:80px 8% 60px;
+border-top:1px solid rgba(255,255,255,0.05);
+margin-top:80px;
+}
+
+.footer-top{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:40px;
+margin-bottom:40px;
+}
+
+.footer h3{
+font-family:'Archivo Black';
+font-size:2rem;
+text-transform:uppercase;
+margin-bottom:20px;
+}
+
+.footer p{
+max-width:600px;
+line-height:1.9;
+color:#888;
+}
+
+.footer-links{
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.footer-links a{
+text-decoration:none;
+color:white;
+font-weight:700;
+}
+
+.footer-bottom{
+padding-top:30px;
+border-top:1px solid rgba(255,255,255,0.05);
+font-size:0.78rem;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#666;
+}
+
+@media(max-width:1200px){
+.hero{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.hero-card{
+width:100%;
+max-width:500px;
+}
+
+.main-wrapper{
+flex-direction:column;
+}
+
+.sidebar{
+position:relative;
+width:100%;
+min-width:100%;
+height:auto;
+top:0;
+}
+}
+
+@media(max-width:700px){
+nav{
+padding:0 20px;
+}
+
+.hero{
+padding:130px 20px 60px;
+}
+
+.content{
+padding:20px;
+}
+
+.sidebar{
+padding:40px 20px;
+}
+
+#panel{
+width:100%;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.hero-buttons{
+width:100%;
+}
+
+.hero-btn{
+width:100%;
+text-align:center;
+}
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#" class="logo">KAZ<span>FRAG</span></a>
+
+<div class="nav-right">
+<div class="nav-mini">The Vault Collection</div>
+<a href="https://www.instagram.com/perfumes_on_top" target="_blank" class="ig-link">DM US ON IG</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-left">
+
+<div class="hero-tag">
+<div class="hero-dot"></div>
+100% ORIGINAL FRAGRANCES
+</div>
+
+<h1>
+THE <span>KAZ</span><br>
+FRAGRANCE VAULT
+</h1>
+
+<p>
+Luxury fragrances without the crazy retail price. Every scent inside the KAZ Vault is hand-picked for performance, compliments, uniqueness, and presence. From icy summer freshies to dark winter monsters, this is where elite scents live.
+</p>
+
+<div class="hero-buttons">
+<a href="#vault" class="hero-btn primary">Explore The Vault</a>
+<a href="https://www.instagram.com/perfumes_on_top" target="_blank" class="hero-btn secondary">Instagram Store</a>
+</div>
+
+</div>
+
+<div class="hero-card">
+<div class="hero-card-top">
+<span>Featured Drop</span>
+<span>2026</span>
+</div>
+
+<h3>Summer Killers</h3>
+
+<p>
+Fresh citrus. Marine notes. Loud projection. Built for hot weather and instant compliments.
+</p>
+
+<div class="stat-grid">
+<div class="stat-box">
+<h4>24+</h4>
+<p>Elite Scents</p>
+</div>
+
+<div class="stat-box">
+<h4>5ML</h4>
+<p>Travel Sprays</p>
+</div>
+
+<div class="stat-box">
+<h4>100%</h4>
+<p>Authentic</p>
+</div>
+
+<div class="stat-box">
+<h4>24/7</h4>
+<p>Instagram Orders</p>
+</div>
+</div>
+</div>
+</section>
+
+<div class="main-wrapper" id="vault">
+
+<aside class="sidebar">
+<h2 class="sidebar-title">
+ABOUT <span>US</span>
+</h2>
+
+<p>
+Real recognizes real. We do not sell clones. We do not sell fake bottles. Every fragrance in the vault is authentic and carefully decanted into premium 5ML travel sprays.
+</p>
+
+<p>
+We built KAZ FRAGRANCES for people who want to smell elite without paying full retail prices.
+</p>
+
+<div class="side-box">
+<h5>Why KAZ?</h5>
+
+<ul>
+<li>100% Authentic Fragrances</li>
+<li>Luxury Decants</li>
+<li>Fast Instagram Orders</li>
+<li>Summer + Winter Collections</li>
+<li>Compliment Beast Fragrances</li>
+</ul>
+</div>
+
+<a href="https://www.instagram.com/perfumes_on_top" target="_blank" class="sidebar-ig">
+@perfumes_on_top
+</a>
+</aside>
+
+<main class="content">
+
+<div class="section-header">
+<div>
+<h2 class="section-label">Summer Vault</h2>
+</div>
+<div class="section-sub">Fresh • Citrus • Aquatic</div>
+</div>
+
+<div class="grid" id="summer-grid"></div>
+
+<div class="section-header">
+<div>
+<h2 class="section-label">Daily Rotation</h2>
+</div>
+<div class="section-sub">Office • Clean • Versatile</div>
+</div>
+
+<div class="grid" id="daily-grid"></div>
+
+<div class="section-header">
+<div>
+<h2 class="section-label">Winter Vault</h2>
+</div>
+<div class="section-sub">Dark • Warm • Loud</div>
+</div>
+
+<div class="grid" id="winter-grid"></div>
+
+</main>
+</div>
+
+<div id="panel">
+<div class="close" onclick="closePanel()">← BACK TO VAULT</div>
+
+<div class="panel-img-wrap">
+<img id="p-img" class="panel-img" src="">
+</div>
+
+<h2 id="p-name" class="panel-title"></h2>
+<p id="p-desc" class="panel-desc"></p>
+
+<div class="panel-section">
+<h4>Main Notes</h4>
+<div class="panel-note-grid" id="p-notes"></div>
+</div>
+
+<div class="panel-section">
+<h4>Why People Love It</h4>
+<p>
+Strong performance, elite smell profile, and attention-grabbing quality. This fragrance was selected for the vault because it stands out.
+</p>
+</div>
+
+<a href="https://www.instagram.com/perfumes_on_top" target="_blank" class="buy-btn">
+DM ON INSTAGRAM TO ORDER
+</a>
+</div>
+
+<footer class="footer">
+<div class="footer-top">
+<div>
+<h3>KAZ FRAGRANCES</h3>
+<p>
+The vault for luxury fragrances, niche discoveries, compliment monsters, and elite decants. Built for fragrance lovers who want quality without overpaying.
+</p>
+</div>
+
+<div class="footer-links">
+<a href="#">Home</a>
+<a href="#vault">Vault</a>
+<a href="https://www.instagram.com/perfumes_on_top" target="_blank">Instagram</a>
+</div>
+</div>
+
+<div class="footer-bottom">
+KAZ FRAGRANCES © 2026 • ALL RIGHTS RESERVED
+</div>
+</footer>
+
+<script>
+
+const fragrances = [
+{
+name:"9AM Dive",
+img:"9am drive.avif",
+cat:"summer",
+price:"$8",
+notes:["Mint","Apple","Cedarwood"],
+desc:"Clean blue fragrance with energetic freshness and strong projection.",
+badge:"Fresh"
+},
+{
+name:"Acqua Di Gio",
+img:"acqua di gio.avif",
+cat:"summer",
+price:"$9",
+notes:["Sea Notes","Neroli","Jasmine"],
+desc:"Legendary aquatic fragrance with timeless freshness.",
+badge:"Classic"
+},
+{
+name:"Azzaro Most Wanted",
+img:"azzaro most wanted.avif",
+cat:"winter",
+price:"$11",
+notes:["Cardamom","Toffee","Amberwood"],
+desc:"Sweet spicy winter monster for nightlife.",
+badge:"Winter"
+},
+{
+name:"Bentley Infinite Rush",
+img:"bently.avif",
+cat:"daily",
+price:"$8",
+notes:["Pink Pepper","Vetiver","Amber"],
+desc:"Luxury woody masculine scent with sporty energy.",
+badge:"Woody"
+},
+{
+name:"Azzaro Chrome",
+img:"chrome azaro.avif",
+cat:"summer",
+price:"$8",
+notes:["Lemon","Rosemary","Neroli"],
+desc:"Metallic citrus freshness with clean blue vibes.",
+badge:"Fresh"
+},
+{
+name:"CK One",
+img:"ck one.avif",
+cat:"summer",
+price:"$7",
+notes:["Lemon","Green Notes","Musk"],
+desc:"Timeless unisex freshie with clean citrus energy.",
+badge:"Classic"
+},
+{
+name:"Creed Bois du Portugal",
+img:"creed bois.avif",
+cat:"winter",
+price:"$14",
+notes:["Lavender","Cedar","Sandalwood"],
+desc:"Old money billionaire fragrance with timeless elegance.",
+badge:"Elite"
+},
+{
+name:"Creed Virgin Island Water",
+img:"creed virgin.avif",
+cat:"summer",
+price:"$14",
+notes:["Coconut","Lime","White Rum"],
+desc:"Tropical luxury vacation in fragrance form.",
+badge:"Luxury"
+},
+{
+name:"Dior Homme Cologne",
+img:"dior homme.avif",
+cat:"summer",
+price:"$11",
+notes:["Bergamot","Musk","Grapefruit Blossom"],
+desc:"Ultra clean citrus scent with frozen white shirt vibes.",
+badge:"Clean"
+},
+{
+name:"Dolce & Gabbana The One",
+img:"dolce and gabbana.avif",
+cat:"winter",
+price:"$10",
+notes:["Ginger","Tobacco","Amber"],
+desc:"Warm seductive fragrance built for date nights.",
+badge:"Date Night"
+},
+{
+name:"Hawas Fire",
+img:"hawas fire.avif",
+cat:"winter",
+price:"$10",
+notes:["Cinnamon","Spices","Woods"],
+desc:"Spicy hot winter fragrance with strong warmth.",
+badge:"Hot"
+},
+{
+name:"Rasasi Hawas",
+img:"hawas for him.avif",
+cat:"summer",
+price:"$9",
+notes:["Apple","Plum","Aquatic Notes"],
+desc:"Sweet aquatic powerhouse with crazy projection.",
+badge:"Loud"
+},
+{
+name:"Hugo x Superman",
+img:"hugo superman.avif",
+cat:"summer",
+price:"$8",
+notes:["Mint","Ginger","Vetiver"],
+desc:"Explosive energetic fresh scent for summer.",
+badge:"Energy"
+},
+{
+name:"Jimmy Choo Man Aqua",
+img:"jimy.avif",
+cat:"summer",
+price:"$8",
+notes:["Grapefruit","Sea Water","Patchouli"],
+desc:"Fresh marine fragrance with salty aquatic energy and smooth woods.",
+badge:"Summer"
+},
+{
+name:"Lacoste Original",
+img:"lacoste original.avif",
+cat:"daily",
+price:"$8",
+notes:["Lime","Clary Sage","Sandalwood"],
+desc:"Green sporty fragrance with clean masculine energy.",
+badge:"Sport"
+},
+{
+name:"Mancera Coco Vanille",
+img:"mancera coco.avif",
+cat:"daily",
+price:"$12",
+notes:["Lemon","Blackcurrant","Leather"],
+desc:"Fruity smoky fragrance with powerful performance.",
+badge:"Beast"
+},
+{
+name:"Narciso Rodriguez Bleu Noir",
+img:"narciso rodriguez.avif",
+cat:"daily",
+price:"$11",
+notes:["Cardamom","Musk","Ebony Wood"],
+desc:"Smooth dark musk fragrance with quiet luxury energy.",
+badge:"Luxury"
+},
+{
+name:"Nishane EGE",
+img:"nishane.avif",
+cat:"summer",
+price:"$13",
+notes:["Yuzu","Basil","Violet Leaf"],
+desc:"Luxury Mediterranean scent inspired by the Aegean sea.",
+badge:"Niche"
+},
+{
+name:"Porsche Design 180 Black",
+img:"porsche.avif",
+cat:"winter",
+price:"$8",
+notes:["Grapefruit","Pink Pepper","Cedar"],
+desc:"Cold weather masculine fragrance with sharp woods.",
+badge:"Masculine"
+},
+{
+name:"Supremacy Not Only Intense",
+img:"supermacy afnan.avif",
+cat:"daily",
+price:"$10",
+notes:["Blackcurrant","Oakmoss","Ambergris"],
+desc:"Dark smoky fruity fragrance with elite performance.",
+badge:"Strong"
+},
+{
+name:"Valentino Born In Roma Green Stravaganza",
+img:"valentino bir green.avif",
+cat:"daily",
+price:"$11",
+notes:["Coffee","Vetiver","Bergamot"],
+desc:"Fresh coffee twist with luxury green depth.",
+badge:"Unique"
+},
+{
+name:"Versace Eros Najim",
+img:"versace eros najim.avif",
+cat:"winter",
+price:"$12",
+notes:["Oud","Spices","Mint"],
+desc:"Dark oriental Eros with powerful oud depth.",
+badge:"Rare"
+},
+{
+name:"Versace Eros",
+img:"versache.avif",
+cat:"daily",
+price:"$10",
+notes:["Mint","Green Apple","Tonka Bean"],
+desc:"Sweet fresh beast that gets compliments everywhere.",
+badge:"Popular"
+}
+];
+
+function createCard(f){
+
+const noteHTML = f.notes.map(note => `
+<div class="note-pill">${note}</div>
+`).join('');
+
+return `
+<div class="card" onclick="openPanel('${f.name}','${f.img}','${f.desc}','${f.notes.join('|')}','${f.price}')">
+
+<div>
+<div class="card-top">
+<div class="card-badge">${f.badge}</div>
+<div class="card-line"></div>
+</div>
+
+<div class="img-wrap">
+<img 
+src="${f.img}"
+alt="${f.name}"
+loading="lazy"
+onerror="this.src='https://placehold.co/300x420/0a0a0a/ffffff?text=KAZ+FRAG'"
+>
+</div>
+
+<h3 class="frag-name">${f.name}</h3>
+<p class="frag-desc">${f.desc}</p>
+
+<div class="note-row">
+${noteHTML}
+</div>
+</div>
+
+<div class="card-bottom">
+<div class="card-price">${f.price} <span>/ 5ML</span></div>
+<div class="click-more">CLICK TO SEE INFO</div>
+</div>
+
+</div>
+`;
+}
+
+function render(){
+
+fragrances.forEach(f => {
+
+const grid = document.getElementById(`${f.cat}-grid`);
+
+grid.innerHTML += createCard(f);
+
+});
+}
+
+function openPanel(name,img,desc,notes,price){
+
+const notesArray = notes.split('|');
+
+const noteHTML = notesArray.map(note => `
+<div class="panel-pill">${note}</div>
+`).join('');
+
+document.getElementById('p-name').innerText = name;
+document.getElementById('p-img').src = img;
+document.getElementById('p-desc').innerText = desc + ' Available now in premium 5ML decants.';
+document.getElementById('p-notes').innerHTML = noteHTML;
+
+document.getElementById('panel').classList.add('active');
+
+document.body.style.overflow = 'hidden';
+}
+
+function closePanel(){
+
+document.getElementById('panel').classList.remove('active');
+document.body.style.overflow = 'auto';
+
+}
+
+window.addEventListener('click', function(e){
+
+const panel = document.getElementById('panel');
+
+if(e.target === panel){
+closePanel();
+}
+
+});
+
+render();
+
+</script>
+
+</body>
+</html>
